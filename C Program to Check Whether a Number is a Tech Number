@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int main() {
+    int n, temp, count = 0, div = 1, first, second, sum;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    temp = n;
+    while (temp > 0) {
+        count++;
+        temp /= 10;
+    }
+
+    if (count % 2 != 0) {
+        printf("Not a Tech Number");
+        return 0;
+    }
+
+    for (int i = 0; i < count / 2; i++)
+        div *= 10;
+
+    first = n / div;
+    second = n % div;
+
+    sum = first + second;
+
+    if (sum * sum == n)
+        printf("Tech Number");
+    else
+        printf("Not a Tech Number");
+
+    return 0;
+}
